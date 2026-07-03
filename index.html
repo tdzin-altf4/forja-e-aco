@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forja & Aço — Ferraria Artesanal</title>
+<meta name="description" content="Forja & Aço — facas e ferramentas forjadas à mão, aço dobrado e temperado peça por peça.">
+<style>
+  :root{
+    --iron:#2A2622;
+    --iron-deep:#161412;
+    --ember:#D9601E;
+    --ember-deep:#A8420E;
+    --cream:#F0EAE0;
+    --cream-2:#E2D8C4;
+    --ink-soft:#6B6355;
+    --line:#D2C4A8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream); color:var(--iron-deep); font-family:'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; line-height:1.65;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
+  .serif{font-family:Georgia,serif;}
+
+  nav{position:sticky; top:0; z-index:50; background:rgba(240,234,224,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .nav-row{display:flex; justify-content:space-between; align-items:center; padding:22px 36px;}
+  .brand{font-family:Georgia,serif; font-size:21px; letter-spacing:0.3px; display:flex; align-items:center; gap:10px;}
+  .brand .spark{width:8px; height:8px; border-radius:50%; background:var(--ember);}
+  .brand span{color:var(--ember-deep);}
+  .nav-links{display:flex; gap:32px; font-size:13px; letter-spacing:0.8px; text-transform:uppercase; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--ember-deep);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
+  .menu-toggle span{width:26px; height:2px; background:var(--iron-deep); display:block;}
+
+  /* HERO — martelo na bigorna com faíscas */
+  .hero{padding:70px 0 0; position:relative; overflow:hidden; background:var(--iron-deep); color:var(--cream);}
+  .hero-inner{display:grid; grid-template-columns:1.05fr 0.95fr; gap:50px; align-items:center; padding-bottom:60px;}
+  .eyebrow{font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--ember); margin-bottom:22px; font-weight:600;}
+  h1{font-family:Georgia,serif; font-weight:400; font-size:46px; line-height:1.15; margin-bottom:26px;}
+  h1 em{font-style:italic; color:var(--ember);}
+  .hero p{font-size:16.5px; color:#C9BFAE; max-width:440px; margin-bottom:32px;}
+  .btn{font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:15px 30px; display:inline-block; transition:all .25s ease;}
+  .btn-solid{background:var(--ember); color:var(--iron-deep);}
+  .btn-solid:hover{background:var(--ember-deep); color:var(--cream);}
+  .btn-line{border:1px solid var(--cream); color:var(--cream); margin-left:14px;}
+  .btn-line:hover{background:var(--cream); color:var(--iron-deep);}
+
+  .forge-stage{position:relative; display:flex; align-items:center; justify-content:center; height:340px;}
+  .forge-photo{width:min(60vw,300px); aspect-ratio:4/3; overflow:hidden; border-radius:8px; box-shadow:0 25px 50px rgba(0,0,0,0.4); position:relative; z-index:1;}
+  .forge-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .hammer-head{position:absolute; top:-30px; right:16%; width:64px; height:64px; transform-origin:80% 20%; animation:forge-swing 1.8s ease-in-out infinite; z-index:2;}
+  .hammer-head svg{width:100%; height:100%;}
+  @keyframes forge-swing{
+    0%,60%{ transform:rotate(-32deg); }
+    72%{ transform:rotate(4deg); }
+    85%{ transform:rotate(-10deg); }
+    100%{ transform:rotate(-32deg); }
+  }
+  .spark-burst{position:absolute; bottom:56px; right:20%; width:4px; height:4px; z-index:3;}
+  .spark-burst span{
+    position:absolute; width:3px; height:10px; background:var(--ember); border-radius:1px; opacity:0;
+    animation:spark-fly 1.8s ease-out infinite;
+  }
+  .spark-burst span:nth-child(1){ transform:rotate(-30deg); animation-delay:.72s; }
+  .spark-burst span:nth-child(2){ transform:rotate(0deg); animation-delay:.75s; }
+  .spark-burst span:nth-child(3){ transform:rotate(30deg); animation-delay:.78s; }
+  .spark-burst span:nth-child(4){ transform:rotate(-55deg); animation-delay:.74s; }
+  .spark-burst span:nth-child(5){ transform:rotate(55deg); animation-delay:.76s; }
+  @keyframes spark-fly{
+    0%{ opacity:0; transform-origin:center; }
+    2%{ opacity:1; }
+    30%{ opacity:0; transform:translateY(-40px) scaleY(0.6); }
+    100%{ opacity:0; }
+  }
+
+  section{padding:90px 0;}
+  .section-head{max-width:560px; margin:0 auto 52px; text-align:center;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  h2{font-family:Georgia,serif; font-weight:400; font-size:34px;}
+  h2 em{font-style:italic; color:var(--ember-deep);}
+  .section-head p{color:var(--ink-soft); font-size:15px; margin-top:14px;}
+
+  /* PECAS */
+  .pieces{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .piece{background:var(--cream);}
+  .piece .p-photo{aspect-ratio:1/1; overflow:hidden;}
+  .piece .p-photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+  .piece:hover .p-photo img{transform:scale(1.06);}
+  .piece .p-info{padding:20px 20px 24px;}
+  .piece h3{font-family:Georgia,serif; font-weight:400; font-size:17px; margin-bottom:6px;}
+  .piece .price{font-size:13.5px; color:var(--ember-deep);}
+
+  /* PROCESSO */
+  .process{background:var(--iron); color:var(--cream);}
+  .proc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(240,234,224,0.14);}
+  .proc-step{padding:0 26px 0 0;}
+  .proc-step .num{font-family:Georgia,serif; font-size:30px; color:var(--ember); margin-bottom:14px;}
+  .proc-step h3{font-size:17px; margin-bottom:10px;}
+  .proc-step p{font-size:13.5px; color:#C9BFAE;}
+
+  .contact-inner{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .info-row{padding:16px 0; border-bottom:1px solid var(--line); font-size:15px;}
+  .info-row span{display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px;}
+
+  footer{border-top:1px solid var(--line); padding:34px 0;}
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--ink-soft);}
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .hammer-head, .spark-burst span{ animation:none; opacity:0; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+  }
+
+  @media(max-width:900px){
+    .nav-links{
+      display:none; position:fixed; top:66px; left:0; right:0; z-index:60;
+      flex-direction:column; align-items:center; gap:20px;
+      background:var(--cream); border-bottom:1px solid var(--line); padding:26px 0;
+    }
+    .nav-links.open{display:flex;}
+    .menu-toggle{display:flex;}
+    .hero-inner{grid-template-columns:1fr;}
+    h1{font-size:32px;}
+    .pieces{grid-template-columns:1fr 1fr;}
+    .proc-grid{grid-template-columns:1fr 1fr; gap:30px;}
+    .contact-inner{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand"><span class="spark"></span>Forja & Aço</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#pecas">Peças</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato">Visitar</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Ferraria de facas artesanais</div>
+      <h1>Aço que vira lâmina<br>a golpe de <em>martelo</em>.</h1>
+      <p>Forjamos facas e ferramentas em aço carbono, dobrado e temperado à mão — cada lâmina testada antes de sair da forja.</p>
+      <a href="#pecas" class="btn btn-solid">Ver facas da forja</a>
+      <a href="#contato" class="btn btn-line">Encomendar peça</a>
+    </div>
+    <div class="forge-stage">
+      <div class="forge-photo">
+        <img src="https://images.pexels.com/photos/34367176/pexels-photo-34367176.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ferreiro forjando aço em bigorna">
+      </div>
+      <div class="hammer-head">
+        <svg viewBox="0 0 64 64">
+          <rect x="28" y="8" width="6" height="40" rx="2" fill="var(--ember)"/>
+          <rect x="10" y="2" width="24" height="14" rx="3" fill="var(--iron-deep)"/>
+        </svg>
+      </div>
+      <div class="spark-burst">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="pecas" class="wrap">
+  <div class="section-head reveal">
+    <div class="eyebrow">Da forja</div>
+    <h2>Quatro lâminas, <em>quatro aços</em></h2>
+  </div>
+  <div class="pieces">
+    <div class="piece reveal">
+      <div class="p-photo"><img src="https://images.pexels.com/photos/16603817/pexels-photo-16603817.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca artesanal forjada"></div>
+      <div class="p-info">
+        <h3>Faca de Chef</h3>
+        <div class="price">A partir de R$ 680</div>
+      </div>
+    </div>
+    <div class="piece reveal" style="transition-delay:.06s">
+      <div class="p-photo"><img src="https://images.pexels.com/photos/30763200/pexels-photo-30763200.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca de bushcraft artesanal"></div>
+      <div class="p-info">
+        <h3>Faca de Campo</h3>
+        <div class="price">A partir de R$ 520</div>
+      </div>
+    </div>
+    <div class="piece reveal" style="transition-delay:.12s">
+      <div class="p-photo"><img src="https://images.pexels.com/photos/5973835/pexels-photo-5973835.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca artesanal com cabo de madeira"></div>
+      <div class="p-info">
+        <h3>Faca de Caça</h3>
+        <div class="price">A partir de R$ 750</div>
+      </div>
+    </div>
+    <div class="piece reveal" style="transition-delay:.18s">
+      <div class="p-photo"><img src="https://images.pexels.com/photos/4588596/pexels-photo-4588596.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Coleção de facas forjadas"></div>
+      <div class="p-info">
+        <h3>Sob Medida</h3>
+        <div class="price">Sob consulta</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="process">
+  <div class="wrap" style="padding:80px 0;">
+    <div class="section-head reveal" style="margin-bottom:56px;">
+      <div class="eyebrow" style="color:var(--ember);">Como forjamos</div>
+      <h2 style="color:var(--cream);">Do aço bruto <em style="color:var(--ember);">ao fio de corte</em></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step reveal"><div class="num">01</div><h3>Forjamento</h3><p>Aço aquecido a mais de 1000°C e dobrado à marreta.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.06s"><div class="num">02</div><h3>Têmpera</h3><p>Resfriamento controlado para dar dureza à lâmina.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.12s"><div class="num">03</div><h3>Afiação</h3><p>Fio de corte lapidado em pedras de granulação crescente.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.18s"><div class="num">04</div><h3>Cabo & Bainha</h3><p>Encabamento em madeira nobre e bainha em couro.</p></div>
+    </div>
+  </div>
+</div>
+
+<section id="contato" class="wrap">
+  <div class="contact-inner">
+    <div>
+      <div class="section-head reveal" style="text-align:left; margin-bottom:24px;">
+        <div class="eyebrow">Visite a forja</div>
+        <h2>Aberto de <em>segunda a sexta</em></h2>
+      </div>
+      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+    </div>
+    <div>
+      <div class="info-row"><span>Endereço</span>Rua da Forja, 300 — Distrito Industrial</div>
+      <div class="info-row"><span>Horário</span>Segunda a sexta, 8h às 17h</div>
+      <div class="info-row"><span>Telefone</span>(19) 99888-4411</div>
+      <div class="info-row"><span>E-mail</span>oi@forjaeaco.com.br</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Forja & Aço — Ferraria Artesanal</div>
+    <div>FORJADO E TEMPERADO À MÃO</div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const revealTargets = document.querySelectorAll('.reveal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
+</script>
+
+</body>
+</html>
