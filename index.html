@@ -5,6 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forja & Aço — Ferraria Artesanal</title>
 <meta name="description" content="Forja & Aço — facas e ferramentas forjadas à mão, aço dobrado e temperado peça por peça.">
+<link rel="canonical" href="https://tdzin-altf4.github.io/forja-e-aco/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161412'/%3E%3Cpath d='M6 22l14-14 4 4-14 14z' fill='%23F0EAE0'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%23D9601E'/%3E%3C/svg%3E">
+
+<meta property="og:title" content="Forja & Aço — Ferraria Artesanal">
+<meta property="og:description" content="Facas e ferramentas forjadas à mão, aço dobrado e temperado peça por peça.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdzin-altf4.github.io/forja-e-aco/">
+<meta property="og:image" content="https://images.pexels.com/photos/34367176/pexels-photo-34367176.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forja & Aço — Ferraria Artesanal">
+<meta name="twitter:description" content="Facas e ferramentas forjadas à mão, aço dobrado e temperado peça por peça.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/34367176/pexels-photo-34367176.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Forja & Aço",
+  "description": "Ferraria artesanal de facas e ferramentas forjadas.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua da Forja, 300 — Distrito Industrial"
+  },
+  "telephone": "+5519998884411",
+  "email": "oi@forjaeaco.com.br",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "17:00"
+  }
+}
+</script>
 <style>
   :root{
     --iron:#2A2622;
@@ -20,6 +53,11 @@
   html{scroll-behavior:smooth;}
   body{background:var(--cream); color:var(--iron-deep); font-family:'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; line-height:1.65;}
   a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--ember); outline-offset:3px; border-radius:2px;}
+
+  .skip-link{position:absolute; left:-999px; top:auto; background:var(--iron-deep); color:var(--cream); padding:12px 20px; z-index:100; font-size:13px;}
+  .skip-link:focus{left:16px; top:16px;}
+
   .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
   .serif{font-family:Georgia,serif;}
 
@@ -110,8 +148,11 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     .hammer-head, .spark-burst span{ animation:none; opacity:0; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .piece .p-photo img{ transition:none; }
+    .piece:hover .p-photo img{ transform:none; }
   }
 
   @media(max-width:900px){
@@ -128,9 +169,18 @@
     .proc-grid{grid-template-columns:1fr 1fr; gap:30px;}
     .contact-inner{grid-template-columns:1fr;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:27px;}
+    h2{font-size:28px;}
+    .pieces{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -140,13 +190,13 @@
       <a href="#processo">Processo</a>
       <a href="#contato">Visitar</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<header class="hero wrap">
+<header class="hero wrap" id="conteudo">
   <div class="hero-inner">
     <div>
       <div class="eyebrow">Ferraria de facas artesanais</div>
@@ -157,7 +207,7 @@
     </div>
     <div class="forge-stage">
       <div class="forge-photo">
-        <img src="https://images.pexels.com/photos/34367176/pexels-photo-34367176.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ferreiro forjando aço em bigorna">
+        <img src="https://images.pexels.com/photos/34367176/pexels-photo-34367176.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Ferreiro forjando aço em bigorna" width="800" height="600" fetchpriority="high">
       </div>
       <div class="hammer-head">
         <svg viewBox="0 0 64 64">
@@ -179,28 +229,28 @@
   </div>
   <div class="pieces">
     <div class="piece reveal">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/16603817/pexels-photo-16603817.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca artesanal forjada"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/16603817/pexels-photo-16603817.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca artesanal forjada" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Faca de Chef</h3>
         <div class="price">A partir de R$ 680</div>
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.06s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/30763200/pexels-photo-30763200.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca de bushcraft artesanal"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/30763200/pexels-photo-30763200.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca de bushcraft artesanal" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Faca de Campo</h3>
         <div class="price">A partir de R$ 520</div>
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.12s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/5973835/pexels-photo-5973835.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca artesanal com cabo de madeira"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/5973835/pexels-photo-5973835.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Faca artesanal com cabo de madeira" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Faca de Caça</h3>
         <div class="price">A partir de R$ 750</div>
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.18s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/4588596/pexels-photo-4588596.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Coleção de facas forjadas"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/4588596/pexels-photo-4588596.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Coleção de facas forjadas" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Sob Medida</h3>
         <div class="price">Sob consulta</div>
@@ -209,7 +259,7 @@
   </div>
 </section>
 
-<div class="process">
+<div class="process" id="processo">
   <div class="wrap" style="padding:80px 0;">
     <div class="section-head reveal" style="margin-bottom:56px;">
       <div class="eyebrow" style="color:var(--ember);">Como forjamos</div>
@@ -231,13 +281,13 @@
         <div class="eyebrow">Visite a forja</div>
         <h2>Aberto de <em>segunda a sexta</em></h2>
       </div>
-      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+      <a href="https://wa.me/5519998884411" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
     <div>
       <div class="info-row"><span>Endereço</span>Rua da Forja, 300 — Distrito Industrial</div>
       <div class="info-row"><span>Horário</span>Segunda a sexta, 8h às 17h</div>
-      <div class="info-row"><span>Telefone</span>(19) 99888-4411</div>
-      <div class="info-row"><span>E-mail</span>oi@forjaeaco.com.br</div>
+      <div class="info-row"><span>Telefone</span><a href="tel:+5519998884411">(19) 99888-4411</a></div>
+      <div class="info-row"><span>E-mail</span><a href="mailto:oi@forjaeaco.com.br">oi@forjaeaco.com.br</a></div>
     </div>
   </div>
 </section>
@@ -252,9 +302,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const revealTargets = document.querySelectorAll('.reveal');
